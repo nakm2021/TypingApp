@@ -189,10 +189,10 @@ export class QuestionGeneratorService {
     const now=new Date(),special=now.getMonth()===11&&now.getDate()===24?EVE:undefined;
     if(Math.random()<(special?.length?0.55:0.2)){for(let n=0;n<12;n++){const theme=pick(MONTHLY[now.getMonth()]),forms=[()=>join(theme,w('を楽しむ。','をたのしむ。')),()=>join(theme,w('の季節が来た。','のきせつがきた。')),()=>join(theme,w('の準備を始める。','のじゅんびをはじめる。')),()=>join(theme,w('を家族と味わう。','をかぞくとあじわう。'))],b=special?pick(special):pick(forms)(),key=this.normalize(b.text);if(!this.session.has(key)&&!this.recent.has(key))return this.finish(b,difficulty,'template','seasonal',key,-2)}}
     for(let attempt=0;attempt<40;attempt++){
-      const eligible=TEMPLATES.map((_,i)=>i).filter(i=>difficulty==='beginner'
-        ? i>=BEGINNER_TEMPLATE_START&&i<BEGINNER_TEMPLATE_END
-        : i>=CORPUS_START&&i<CORPUS_END
-          ? QUESTION_CORPUS[i-CORPUS_START].difficulty===difficulty
+      const eligible=TEMPLATES.map((_,i)=>i).filter(i=>i>=CORPUS_START&&i<CORPUS_END
+        ? QUESTION_CORPUS[i-CORPUS_START].difficulty===difficulty
+        : difficulty==='beginner'
+          ? i>=BEGINNER_TEMPLATE_START&&i<BEGINNER_TEMPLATE_END
           : difficulty==='advanced'
             ? (i>=7&&i<20)||(i>=40&&i<MORE_INTERMEDIATE_START)||(i>=MORE_ADVANCED_START&&i<MORE_ADVANCED_END)
             : i<MORE_ADVANCED_START);
